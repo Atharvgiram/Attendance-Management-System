@@ -1,0 +1,252 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-roboto">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4 text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold">Attendance Management</a>
+            <div>
+               
+            
+                <a href="login.php" class="mr-4">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto mt-8">
+        <!-- Dashboard -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-blue-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Total Students</h3>
+                    <p class="text-3xl">100</p>
+                </div>
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Present Today</h3>
+                    <p class="text-3xl">80</p>
+                </div>
+                <div class="bg-red-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Absent Today</h3>
+                    <p class="text-3xl">20</p>
+                </div>
+                <div class="bg-yellow-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Classes</h3>
+                    <p class="text-3xl">20</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Manage Students -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Manage Students</h2>
+            <form class="mb-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-id" class="block text-sm font-medium text-gray-700">Student ID</label>
+                        <input type="text" id="student-id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="student-name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="student-grade" class="block text-sm font-medium text-gray-700">Grade/Class</label>
+                        <input type="text" id="student-grade" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="parent-contact" class="block text-sm font-medium text-gray-700">Parent/Guardian Contact</label>
+                        <input type="text" id="parent-contact" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">Add Student</button>
+            </form>
+            <table class="min-w-full bg-white">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b">Student ID</th>
+                        <th class="py-2 px-4 border-b">Name</th>
+                        <th class="py-2 px-4 border-b">Grade/Class</th>
+                        <th class="py-2 px-4 border-b">Parent/Guardian Contact</th>
+                        <th class="py-2 px-4 border-b">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2 px-4 border-b">1</td>
+                        <td class="py-2 px-4 border-b">John Doe</td>
+                        <td class="py-2 px-4 border-b">10</td>
+                        <td class="py-2 px-4 border-b">123-456-7890</td>
+                        <td class="py-2 px-4 border-b">
+                            <button class="bg-yellow-500 text-white py-1 px-2 rounded-md">Edit</button>
+                            <button class="bg-red-500 text-white py-1 px-2 rounded-md">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-4 border-b">2</td>
+                        <td class="py-2 px-4 border-b">Jane Smith</td>
+                        <td class="py-2 px-4 border-b">9</td>
+                        <td class="py-2 px-4 border-b">987-654-3210</td>
+                        <td class="py-2 px-4 border-b">
+                            <button class="bg-yellow-500 text-white py-1 px-2 rounded-md">Edit</button>
+                            <button class="bg-red-500 text-white py-1 px-2 rounded-md">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Attendance Tracking -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Attendance Tracking</h2>
+            <form class="mb-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="attendance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="attendance-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="attendance-class" class="block text-sm font-medium text-gray-700">Class</label>
+                        <input type="text" id="attendance-class" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">Mark Attendance</button>
+            </form>
+            <table class="min-w-full bg-white">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b">Student ID</th>
+                        <th class="py-2 px-4 border-b">Name</th>
+                        <th class="py-2 px-4 border-b">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2 px-4 border-b">1</td>
+                        <td class="py-2 px-4 border-b">John Doe</td>
+                        <td class="py-2 px-4 border-b">
+                            <select class="border-gray-300 rounded-md shadow-sm">
+                                <option>Present</option>
+                                <option>Absent</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-4 border-b">2</td>
+                        <td class="py-2 px-4 border-b">Jane Smith</td>
+                        <td class="py-2 px-4 border-b">
+                            <select class="border-gray-300 rounded-md shadow-sm">
+                                <option>Present</option>
+                                <option>Absent</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- View Attendance Records -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">View Attendance Records</h2>
+            <form class="mb-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="view-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="view-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="view-student" class="block text-sm font-medium text-gray-700">Student</label>
+                        <input type="text" id="view-student" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">View Records</button>
+            </form>
+            <table class="min-w-full bg-white">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b">Date</th>
+                        <th class="py-2 px-4 border-b">Student ID</th>
+                        <th class="py-2 px-4 border-b">Name</th>
+                        <th class="py-2 px-4 border-b">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2 px-4 border-b">2023-10-01</td>
+                        <td class="py-2 px-4 border-b">1</td>
+                        <td class="py-2 px-4 border-b">John Doe</td>
+                        <td class="py-2 px-4 border-b">Present</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-4 border-b">2023-10-01</td>
+                        <td class="py-2 px-4 border-b">2</td>
+                        <td class="py-2 px-4 border-b">Jane Smith</td>
+                        <td class="py-2 px-4 border-b">Absent</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Reports -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Defaulter List</h2>
+            <form class="mb-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="report-start-date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                        <input type="date" id="report-start-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label for="report-end-date" class="block text-sm font-medium text-gray-700">End Date</label>
+                        <input type="date" id="report-end-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">View Defaulter List</button>
+            </form>
+            <table class="min-w-full bg-white">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border-b">Student ID</th>
+                        <th class="py-2 px-4 border-b">Name</th>
+                        <th class="py-2 px-4 border-b">Total Days Present</th>
+                        <th class="py-2 px-4 border-b">Total Days Absent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2 px-4 border-b">1</td>
+                        <td class="py-2 px-4 border-b">John Doe</td>
+                        <td class="py-2 px-4 border-b">20</td>
+                        <td class="py-2 px-4 border-b">2</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 px-4 border-b">2</td>
+                        <td class="py-2 px-4 border-b">Jane Smith</td>
+                        <td class="py-2 px-4 border-b">18</td>
+                        <td class="py-2 px-4 border-b">4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // JavaScript to handle button clicks
+        document.querySelectorAll('button').forEach(function(button) {
+            button.addEventListener('click', function(event) {
+                // Check if the clicked button is not the "Login" button
+                if (event.target.id !== 'login-btn') {
+                    alert('Please login first.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

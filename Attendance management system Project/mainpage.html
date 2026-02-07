@@ -1,0 +1,149 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-roboto">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4 text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold">Attendance Management</a>
+            <div>
+               
+            
+                <a href="login.php" class="mr-4">LOGOUT</a>
+                <a href="aboutus.html" class="mr-4"> ABOUT US</a>
+                <a href="contact us.html" class="mr-4"> CONTATCT US</a>
+                <a href="exel.php" class="mr-4"> VIEW STUDENTS</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto mt-8">
+        <!-- Dashboard 
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-blue-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Total Students</h3>
+                    <p class="text-3xl">00</p>
+                </div>
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Present Today</h3>
+                    <p class="text-3xl">00</p>
+                </div>
+                <div class="bg-red-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Absent Today</h3>
+                    <p class="text-3xl">00</p>
+                </div>
+                <div class="bg-yellow-100 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold">Classes</h3>
+                    <p class="text-3xl">00</p>
+                </div>
+            </div>
+        </div>
+-->
+        <!-- Add/Manage Students -->
+         <!-- Add/Manage Students -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Manage Students</h2>
+            <form class="mb-4" method="post" action="addstud.php">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-id" class="block text-sm font-medium text-gray-700">Student ID</label>
+                        <input type="text" id="student-id" name="id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="student-name" name="name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="student-grade" class="block text-sm font-medium text-gray-700">Class</label>
+                        <input type="text" id="student-grade" name="class" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="parent-contact" class="block text-sm font-medium text-gray-700">Parent/Guardian Contact</label>
+                        <input type="number" id="parent-contact" name="no" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <!-- New Email Field -->
+                    <div>
+                        <label for="student-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="student-email" name="email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                </div>
+                <button type="submit" name="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">Add Student</button>
+            </form>
+        </div>
+
+        <!-- Attendance Tracking -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Attendance Tracking</h2>
+            <form class="mb-4" action="takeattendance.php" method="post">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="attendance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="attendance-date" name="attendance_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="attendance-class" class="block text-sm font-medium text-gray-700">Class</label>
+                        <input type="text" id="attendance-class" name="attendance_class" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">Mark Attendance</button>
+            </form>
+            
+        </div>
+
+
+         
+
+
+        <!-- View Attendance Records -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">View Attendance Records</h2>
+            <form class="mb-4" action="record.php" method="post" >
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="view-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="view-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" name="attendance_date" required>
+                    </div>
+                    <div>
+                        <label for="view-student" class="block text-sm font-medium text-gray-700">Class</label>
+                        <input type="text" id="view-student" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" name="attendance_class" required>
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">View Records</button>
+            </form>
+        
+        </div>
+
+        <!-- Reports -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4">Defaulter List</h2>
+            <form class="mb-4" action="disdefaulter.php">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="report-start-date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                        <input type="date" id="report-start-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="report-end-date" class="block text-sm font-medium text-gray-700">End Date</label>
+                        <input type="date" id="report-end-date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">View Defaulter List</button>
+            </form>
+            <!-- Download Defaulter List Button -->
+<form class="mb-4" action="defaulter.php" method="post">
+    <button type="submit" class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md">Download Defaulter List</button>
+</form>
+
+        </div>
+    </div>
+</body>
+</html>
